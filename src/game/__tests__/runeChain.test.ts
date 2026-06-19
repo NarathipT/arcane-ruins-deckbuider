@@ -26,4 +26,18 @@ describe("advanceRuneChain", () => {
       { kind: "damage", amount: 8 },
     ]);
   });
+
+  it("does not trigger Arcane finisher with only one arcane rune", () => {
+    const result = advanceRuneChain({ runes: [] }, "arcane", "finisher");
+
+    expect(result.bonusEffects).toEqual([]);
+    expect(result.state).toEqual({ runes: ["arcane"], lastBonus: undefined });
+  });
+
+  it("does not trigger Arcane finisher with only two arcane runes", () => {
+    const result = advanceRuneChain({ runes: ["arcane"] }, "arcane", "finisher");
+
+    expect(result.bonusEffects).toEqual([]);
+    expect(result.state).toEqual({ runes: ["arcane", "arcane"], lastBonus: undefined });
+  });
 });

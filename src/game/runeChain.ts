@@ -22,7 +22,7 @@ export function advanceRuneChain(
   const lastTwo = runes.slice(-2);
   const lastThree = runes.slice(-3);
 
-  if (cardType === "finisher" && lastThree.every((item) => item === "arcane")) {
+  if (cardType === "finisher" && lastThree.length === 3 && lastThree.every((item) => item === "arcane")) {
     const message = "Arcane finisher deals 8 bonus damage.";
     return {
       state: { runes, lastBonus: message },
