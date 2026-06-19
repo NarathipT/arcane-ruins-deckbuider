@@ -43,7 +43,7 @@ export interface EnemyDefinition {
   id: string;
   name: string;
   maxHp: number;
-  intents: EnemyIntent[];
+  intents: readonly [EnemyIntent, ...EnemyIntent[]];
 }
 
 export interface EnemyState extends CombatantState {
