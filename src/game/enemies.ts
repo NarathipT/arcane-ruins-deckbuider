@@ -17,7 +17,7 @@ export const ENEMIES = {
     maxHp: 32,
     intents: [
       { kind: "attack", amount: 6, label: "Scorch 6" },
-      { kind: "attackAndCurse", damage: 5, curse: 1, label: "Soot Hex 5 + Curse" },
+      { kind: "status", target: "player", status: "burn", amount: 2, label: "Soot Hex: Burn 2" },
       { kind: "attack", amount: 8, label: "Flare 8" },
     ],
   },

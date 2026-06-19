@@ -159,6 +159,48 @@ describe("combat", () => {
     expect(next.discardPile).toEqual([]);
   });
 
+  it("keeps enemy block intent for the next player turn and uses it to absorb damage", () => {
+    const emberBolt = card("ember-bolt");
+    const state = combatState({
+      hand: [],
+      drawPile: [emberBolt],
+      enemy: {
+        ...combatState().enemy,
+        intentIndex: 1,
+        intent: ENEMIES.stoneWarden.intents[1],
+      },
+    });
+
+    const nextTurn = endTurn(state, ENEMIES.stoneWarden);
+
+    expect(nextTurn.enemy.block).toBe(7);
+    expect(nextTurn.hand).toEqual([emberBolt]);
+
+    const afterAttack = playCard(nextTurn, 0);
+
+    expect(afterAttack.enemy.hp).toBe(30);
+    expect(afterAttack.enemy.block).toBe(1);
+  });
+
+  it("applies Ember Wisp burn pressure to the player when its status intent resolves", () => {
+    const state = combatState({
+      enemy: {
+        ...combatState().enemy,
+        id: ENEMIES.emberWisp.id,
+        name: ENEMIES.emberWisp.name,
+        maxHp: ENEMIES.emberWisp.maxHp,
+        hp: ENEMIES.emberWisp.maxHp,
+        intentIndex: 1,
+        intent: ENEMIES.emberWisp.intents[1],
+      },
+    });
+
+    const next = endTurn(state, ENEMIES.emberWisp);
+
+    expect(next.player.statuses).toContainEqual({ id: "burn", amount: 2 });
+    expect(next.log).toContain("Ember Wisp applies Soot Hex: Burn 2.");
+  });
+
   it("applies rune chain bonus effects while playing cards", () => {
     const state = combatState({
       hand: [card("flare"), card("burning-aegis")],

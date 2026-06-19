@@ -66,6 +66,10 @@ export function endTurn(state: CombatState, enemyDefinition: EnemyDefinition): C
 
   let next: CombatState = {
     ...state,
+    enemy: {
+      ...state.enemy,
+      block: 0,
+    },
     hand: [],
     discardPile: [...state.hand, ...state.discardPile],
   };
@@ -93,7 +97,6 @@ export function endTurn(state: CombatState, enemyDefinition: EnemyDefinition): C
     },
     enemy: {
       ...rotatedEnemy,
-      block: 0,
     },
     runeChain: { runes: [] },
     turn: next.turn + 1,
@@ -167,6 +170,13 @@ function applyEnemyIntent(state: CombatState, intent: EnemyIntent): CombatState 
           ...Array.from({ length: intent.amount }, () => CURSE_CARD),
         ],
       };
+    case "status":
+      return applyStatusEffect(
+        appendLog(state, `${state.enemy.name} applies ${intent.label}.`),
+        intent.target,
+        intent.status,
+        intent.amount,
+      );
     case "attackAndCurse":
       return {
         ...state,

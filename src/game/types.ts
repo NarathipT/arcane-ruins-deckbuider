@@ -37,6 +37,7 @@ export type EnemyIntent =
   | { kind: "attack"; amount: number; label: string }
   | { kind: "block"; amount: number; label: string }
   | { kind: "curse"; amount: number; label: string }
+  | { kind: "status"; target: "player" | "enemy"; status: StatusId; amount: number; label: string }
   | { kind: "attackAndCurse"; damage: number; curse: number; label: string };
 
 export interface EnemyDefinition {
