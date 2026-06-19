@@ -75,3 +75,9 @@ export interface CombatState {
   phase: "combat" | "reward" | "victory" | "defeat";
   log: string[];
 }
+
+export interface RunState {
+  deck: CardDefinition[];
+  encounterIndex: number;
+  completed: boolean;
+}
